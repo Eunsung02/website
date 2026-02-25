@@ -1,80 +1,397 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <title>나의 첫 웹사이트</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-            text-align: center;
-        }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PLIPOP SHOP (UI Mock)</title>
+  <style>
+    :root{
+      --text:#111;
+      --muted:#777;
+      --line:#e8e8e8;
+      --accent:#d60000;
+      --bg:#fff;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:var(--bg);
+    }
+    a{ color:inherit; text-decoration:none; }
+    .wrap{ max-width:1200px; margin:0 auto; padding:0 22px; }
 
-        header {
-            background-color: #4CAF50;
-            color: white;
-            padding: 20px;
-        }
+    /* Top header */
+    .topbar{
+      border-bottom:1px solid var(--line);
+      background:#fff;
+    }
+    .topbar-inner{
+      height:64px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .left, .right{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+    .hamburger{
+      width:22px; height:16px; position:relative;
+    }
+    .hamburger:before, .hamburger:after, .hamburger span{
+      content:"";
+      position:absolute; left:0; right:0;
+      height:2px; background:#222; border-radius:2px;
+    }
+    .hamburger:before{ top:0; }
+    .hamburger span{ top:7px; }
+    .hamburger:after{ bottom:0; }
 
-        nav {
-            background-color: #333;
-            padding: 10px;
-        }
+    .brand{
+      font-family: "Trebuchet MS", system-ui, sans-serif;
+      font-weight:800;
+      font-size:28px;
+      letter-spacing:-0.5px;
+    }
 
-        nav a {
-            color: white;
-            margin: 0 15px;
-            text-decoration: none;
-        }
+    .main-nav{
+      display:flex;
+      align-items:center;
+      gap:26px;
+      font-size:14px;
+      letter-spacing:0.6px;
+    }
+    .main-nav a{
+      padding:8px 6px;
+      color:#222;
+    }
+    .main-nav a.active{
+      background:#111;
+      color:#fff;
+      padding:8px 12px;
+      border-radius:2px;
+    }
 
-        section {
-            padding: 40px;
-        }
+    .right{
+      font-size:12px;
+      letter-spacing:0.6px;
+      color:#222;
+      gap:14px;
+    }
+    .icon{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      color:#222;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width:18px;
+      height:18px;
+      padding:0 6px;
+      border-radius:999px;
+      background:#e31b1b;
+      color:#fff;
+      font-size:11px;
+      line-height:1;
+      font-weight:700;
+      margin-left:6px;
+    }
 
-        button {
-            padding: 10px 20px;
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
+    /* Category nav */
+    .cats{
+      border-bottom:1px solid var(--line);
+      background:#fff;
+    }
+    .cats-inner{
+      height:54px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:22px;
+      font-size:12px;
+      letter-spacing:0.8px;
+      color:#444;
+    }
+    .cats-inner a{ opacity:.85; }
+    .cats-inner a:hover{ opacity:1; }
 
-        button:hover {
-            background-color: #45a049;
-        }
+    /* Title block */
+    .hero{
+      text-align:center;
+      padding:56px 0 22px;
+    }
+    .hero h1{
+      margin:0;
+      font-size:42px;
+      letter-spacing:1px;
+      font-weight:900;
+    }
+    .hero p{
+      margin:10px 0 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .divider{
+      width:52px;
+      height:2px;
+      background:#111;
+      margin:22px auto 0;
+      border-radius:2px;
+    }
 
-        footer {
-            background-color: #222;
-            color: white;
-            padding: 15px;
-            margin-top: 30px;
-        }
-    </style>
+    /* Product grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:34px 28px;
+      padding:28px 0 70px;
+    }
+    .card{
+      text-align:center;
+    }
+    .thumb{
+      width:100%;
+      aspect-ratio: 4 / 3;
+      background:#f2f2f2;
+      border-radius:2px;
+      overflow:hidden;
+      position:relative;
+    }
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform:scale(1.01);
+    }
+    .colors{
+      display:flex;
+      justify-content:center;
+      gap:6px;
+      padding:10px 0 6px;
+      min-height:22px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:2px;
+      border:1px solid #ddd;
+      display:inline-block;
+    }
+    .name{
+      margin:8px 0 6px;
+      font-size:14px;
+      color:#222;
+      line-height:1.35;
+    }
+    .price{
+      margin:0;
+      color:#333;
+      font-size:13px;
+    }
+    .sale{
+      margin:8px 0 0;
+      color:var(--accent);
+      font-weight:800;
+      font-size:15px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1060px){
+      .grid{ grid-template-columns: repeat(3, 1fr); }
+      .main-nav{ gap:18px; }
+    }
+    @media (max-width: 780px){
+      .main-nav{ display:none; }
+      .grid{ grid-template-columns: repeat(2, 1fr); gap:26px 18px; }
+      .hero h1{ font-size:34px; }
+      .cats-inner{
+        overflow:auto;
+        justify-content:flex-start;
+        padding:0 10px;
+        gap:16px;
+        scrollbar-width:none;
+      }
+      .cats-inner::-webkit-scrollbar{ display:none; }
+    }
+    @media (max-width: 420px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
+
 <body>
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="left">
+        <div class="hamburger" aria-label="menu"><span></span></div>
+        <div class="brand">Plipop</div>
+      </div>
 
-    <header>
-        <h1>나의 웹사이트</h1>
-        <p>Welcome to my simple website!</p>
-    </header>
+      <nav class="main-nav" aria-label="primary">
+        <a class="active" href="#">SHOP</a>
+        <a href="#">REVIEW</a>
+        <a href="#">COMMUNITY</a>
+        <a href="#">ABOUT</a>
+      </nav>
 
-    <nav>
-        <a href="#">홈</a>
-        <a href="#">소개</a>
-        <a href="#">연락처</a>
-    </nav>
+      <div class="right">
+        <a class="icon" href="#">
+          <!-- simple bag icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 8V7a5 5 0 0 1 10 0v1" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+            <path d="M6 8h12l1 13H5L6 8Z" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          CART
+        </a>
+        <a href="#">MYPAGE</a>
+        <a href="#" style="display:flex; align-items:center; gap:8px;">
+          <span style="width:18px;height:18px;border-radius:999px;background:#ddd;display:inline-block;"></span>
+          PLIPOP <span class="badge">42</span>
+        </a>
+      </div>
+    </div>
+  </header>
 
-    <section>
-        <h2>안녕하세요 👋</h2>
-        <p>이것은 아주 간단한 HTML 웹사이트 예제입니다.</p>
-        <button onclick="alert('버튼이 클릭되었습니다!')">클릭해보세요</button>
+  <!-- CATEGORY BAR -->
+  <div class="cats">
+    <div class="wrap cats-inner" aria-label="categories">
+      <a href="#">NEW ARRIVAL</a>
+      <a href="#">TOP</a>
+      <a href="#">OUTER</a>
+      <a href="#">PANTS</a>
+      <a href="#">DRESS</a>
+      <a href="#">SHOES</a>
+      <a href="#">BAG</a>
+      <a href="#">ACCESSORY</a>
+      <a href="#">EXTRA</a>
+    </div>
+  </div>
+
+  <!-- TITLE -->
+  <section class="hero">
+    <div class="wrap">
+      <h1>PLIPOP SHOP</h1>
+      <p>Made by Linda</p>
+      <div class="divider"></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <main class="wrap">
+    <section class="grid" aria-label="product list">
+      <!-- 1 -->
+      <article class="card">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1520975958225-9d6c4f23b4df?auto=format&fit=crop&w=1200&q=60" alt="Unsplash 로고 플레인 티셔츠">
+        </div>
+        <div class="colors"></div>
+        <div class="name">Unsplash 로고 플레인 티셔츠</div>
+        <p class="price">₩12,000</p>
+      </article>
+
+      <!-- 2 -->
+      <article class="card">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1520975682651-7f72f45f4a65?auto=format&fit=crop&w=1200&q=60" alt="사이드 숄더 라인 레터링 티셔츠">
+        </div>
+        <div class="colors" aria-label="color options">
+          <span class="dot" style="background:#fff"></span>
+          <span class="dot" style="background:#19a7ff"></span>
+          <span class="dot" style="background:#111; border-color:#111"></span>
+        </div>
+        <div class="name">사이드 숄더 라인 레터링 티셔츠</div>
+        <p class="price">₩39,000</p>
+        <p class="sale">₩39,000</p>
+      </article>
+
+      <!-- 3 -->
+      <article class="card">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1520975607365-2a3f9b09f3e0?auto=format&fit=crop&w=1200&q=60" alt="컬러 레터링 티셔츠">
+        </div>
+        <div class="colors" aria-label="color options">
+          <span class="dot" style="background:#111; border-color:#111"></span>
+          <span class="dot" style="background:#fff"></span>
+          <span class="dot" style="background:#9b7b4f"></span>
+          <span class="dot" style="background:#b8c2cc"></span>
+          <span class="dot" style="background:#d9c2a3"></span>
+        </div>
+        <div class="name">컬러 레터링 티셔츠</div>
+        <p class="price">₩40,000</p>
+        <p class="sale">₩40,000</p>
+      </article>
+
+      <!-- 4 -->
+      <article class="card">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=1200&q=60" alt="웨이브 라인 패턴 티셔츠">
+        </div>
+        <div class="colors" aria-label="color options">
+          <span class="dot" style="background:#111; border-color:#111"></span>
+          <span class="dot" style="background:#fff"></span>
+        </div>
+        <div class="name">웨이브 라인 패턴 티셔츠</div>
+        <p class="price">₩19,900</p>
+        <p class="sale">₩19,900</p>
+      </article>
+
+      <!-- 5 -->
+      <article class="card">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1517202383675-eb0a6e27775f?auto=format&fit=crop&w=1200&q=60" alt="메탈 워치">
+        </div>
+        <div class="colors"></div>
+        <div class="name">메탈 워치</div>
+        <p class="price">₩89,000</p>
+      </article>
+
+      <!-- 6 -->
+      <article class="card">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1520975892804-8f6d88bcb9e3?auto=format&fit=crop&w=1200&q=60" alt="데님 데일리 팬츠">
+        </div>
+        <div class="colors" aria-label="color options">
+          <span class="dot" style="background:#2b4a7f; border-color:#2b4a7f"></span>
+          <span class="dot" style="background:#111; border-color:#111"></span>
+        </div>
+        <div class="name">데님 데일리 팬츠</div>
+        <p class="price">₩52,000</p>
+      </article>
+
+      <!-- 7 -->
+      <article class="card">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1520975732130-7b0a6a5bbf90?auto=format&fit=crop&w=1200&q=60" alt="스트라이프 원피스">
+        </div>
+        <div class="colors" aria-label="color options">
+          <span class="dot" style="background:#111; border-color:#111"></span>
+          <span class="dot" style="background:#fff"></span>
+          <span class="dot" style="background:#d14b4b; border-color:#d14b4b"></span>
+        </div>
+        <div class="name">스트라이프 원피스</div>
+        <p class="price">₩59,000</p>
+      </article>
+
+      <!-- 8 -->
+      <article class="card">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1520975862184-9d5f15c93d2b?auto=format&fit=crop&w=1200&q=60" alt="플라워 랩 원피스">
+        </div>
+        <div class="colors" aria-label="color options">
+          <span class="dot" style="background:#f2c7c7"></span>
+          <span class="dot" style="background:#e7e7e7"></span>
+        </div>
+        <div class="name">플라워 랩 원피스</div>
+        <p class="price">₩68,000</p>
+      </article>
     </section>
-
-    <footer>
-        <p>© 2026 My Website</p>
-    </footer>
-
+  </main>
 </body>
 </html>
